@@ -1,8 +1,6 @@
 // CAHighFPS 1.3.1-jailed1
 // Jailed build based on CAHighFPS 1.3.1 by PoomSmart (MIT).
 // No whitelist / AltList / preference check: the hooks are always
-// enabled in whatever app this dylib is injected into (e.g. via
-// TrollFools), except SpringBoard.
 
 #import <Metal/Metal.h>
 #import <QuartzCore/QuartzCore.h>
