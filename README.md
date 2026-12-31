@@ -21,7 +21,7 @@ In short, every frame-rate limit that goes through the display link or Metal pre
 
 ## Tested
 
-Version 1.3.1-jailed1 was built and tested successfully by injecting it into PvZ Heroes with TrollFools: FPS reached the display maximum.
+Version 1.3.1-jailed1 was built and tested successfully by injecting it into PvZ Heroes : FPS reached the display maximum.
 
 ## License
 
