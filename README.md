@@ -6,11 +6,6 @@ A jailed build of [CAHighFPS](https://github.com/PoomSmart/CAHighFPS) 1.3.1 by P
 
 The original uses a whitelist (AltList/preferences) to pick which apps are enabled. This jailed build removes the whitelist check entirely: inject the dylib into an app and the hooks are enabled in that app, with no configuration needed. The only exception is SpringBoard (`com.apple.springboard`), which is always excluded.
 
-## Usage
-
-- **Jailed (TrollFools):** inject the tweak dylib into the target app with TrollFools, then launch the app — the hooks enable themselves.
-- **Jailbroken:** install the `.deb` package as usual (Cydia Substrate). Note that with no whitelist, this build applies to every app Substrate loads the tweak into, except SpringBoard.
-
 ## What do the hooks do?
 
 - `CADisplayLink`: `setFrameInterval:` is forced to `1`, `setPreferredFramesPerSecond:` is forced to `0` (the display maximum), and `setPreferredFrameRateRange:` is forced to `(30, max, max)`, where `max` is `UIScreen.maximumFramesPerSecond`.
