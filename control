@@ -2,7 +2,7 @@ Package: com.ps.cahighfps
 Name: CAHighFPS
 Version: 1.3.1-jailed1
 Architecture: iphoneos-arm
-Description: Jailed build that forces the highest available FPS (screen maximum), with no whitelist; inject with TrollFools or install via Cydia Substrate.
+Description: Jailed build that forces the highest available FPS (screen maximum), with no whitelist
 Maintainer: otlg-star
 Author: PoomSmart
 Section: Tweaks
