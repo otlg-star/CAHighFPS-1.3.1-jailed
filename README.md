@@ -1,33 +1,33 @@
 # CAHighFPS 1.3.1-jailed1
 
-Bản jailed của [CAHighFPS](https://github.com/PoomSmart/CAHighFPS) 1.3.1 của PoomSmart (giấy phép MIT), ép app chạy ở FPS cao nhất mà màn hình hỗ trợ.
+A jailed build of [CAHighFPS](https://github.com/PoomSmart/CAHighFPS) 1.3.1 by PoomSmart (MIT license) that forces apps to run at the highest FPS the display supports.
 
-## Khác gì bản gốc?
+## How is this different from the original?
 
-Bản gốc dùng whitelist (AltList/preference) để chọn app nào được bật. Bản jailed này bỏ hẳn kiểm tra whitelist: tiêm dylib vào app nào là hook bật luôn trong app đó, không cần cấu hình gì thêm. Chỉ có một ngoại lệ: SpringBoard (`com.apple.springboard`) luôn bị loại trừ.
+The original uses a whitelist (AltList/preferences) to pick which apps are enabled. This jailed build removes the whitelist check entirely: inject the dylib into an app and the hooks are enabled in that app, with no configuration needed. The only exception is SpringBoard (`com.apple.springboard`), which is always excluded.
 
-## Cách dùng
+## Usage
 
-- **Jailed (TrollFools):** tiêm dylib của tweak vào app đích bằng TrollFools, rồi mở app — hook tự bật.
-- **Jailbreak:** cài gói `.deb` như bình thường (Cydia Substrate). Lưu ý vì không còn whitelist, bản này sẽ áp dụng cho mọi app mà substrate nạp tweak vào, trừ SpringBoard.
+- **Jailed (TrollFools):** inject the tweak dylib into the target app with TrollFools, then launch the app — the hooks enable themselves.
+- **Jailbroken:** install the `.deb` package as usual (Cydia Substrate). Note that with no whitelist, this build applies to every app Substrate loads the tweak into, except SpringBoard.
 
-## Hook làm gì?
+## What do the hooks do?
 
-- `CADisplayLink`: `setFrameInterval:` bị ép thành `1`, `setPreferredFramesPerSecond:` bị ép thành `0` (trần màn hình), và `setPreferredFrameRateRange:` bị ép thành `(30, max, max)` với `max` là `UIScreen.maximumFramesPerSecond`.
-- `CAMetalLayer`: `maximumDrawableCount` bị ép thành `2`.
-- Metal present: `CAMetalDrawable presentAfterMinimumDuration:` và `MTLCommandBuffer presentDrawable:afterMinimumDuration:` bị ép thành `1/maxFPS`.
+- `CADisplayLink`: `setFrameInterval:` is forced to `1`, `setPreferredFramesPerSecond:` is forced to `0` (the display maximum), and `setPreferredFrameRateRange:` is forced to `(30, max, max)`, where `max` is `UIScreen.maximumFramesPerSecond`.
+- `CAMetalLayer`: `maximumDrawableCount` is forced to `2`.
+- Metal present: `CAMetalDrawable presentAfterMinimumDuration:` and `MTLCommandBuffer presentDrawable:afterMinimumDuration:` are forced to `1/maxFPS`.
 
-Nói ngắn gọn: mọi đường giới hạn nhịp khung hình qua display link và Metal present đều bị đẩy lên trần FPS của màn hình.
+In short, every frame-rate limit that goes through the display link or Metal present is pushed up to the display's maximum FPS.
 
-## Giới hạn
+## Limitations
 
-- Trần là trần của màn hình: panel 60Hz thì tối đa 60 FPS, tweak không thể vượt qua giới hạn phần cứng này.
-- Nếu game/app tự khoá nhịp bằng cơ chế riêng ngoài display link/Metal present (ví dụ timer nội bộ hay logic cập nhật cố định), tweak sẽ không có tác dụng với phần khoá đó.
+- The ceiling is the display's ceiling: on a 60Hz panel the maximum is 60 FPS. This tweak cannot exceed the hardware limit.
+- If a game/app locks its frame rate through its own mechanism outside the display link/Metal present path (e.g. an internal timer or fixed-timestep update logic), the tweak will have no effect on that lock.
 
-## Đã test
+## Tested
 
-Đã build và test thành công bản 1.3.1-jailed1 bằng cách tiêm TrollFools vào PvZ Heroes: FPS lên tới trần màn hình.
+Version 1.3.1-jailed1 was built and tested successfully by injecting it into PvZ Heroes with TrollFools: FPS reached the display maximum.
 
-## Giấy phép
+## License
 
-MIT — xem [LICENSE](LICENSE). Tác giả gốc: PoomSmart.
+MIT — see [LICENSE](LICENSE). Original author: PoomSmart.
