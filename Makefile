@@ -1,9 +1,4 @@
-ifeq ($(THEOS_PACKAGE_SCHEME),rootless)
-    TARGET = iphone:clang:16.5:15.0
-else
-    TARGET = iphone:clang:14.5:7.0
-    export PREFIX = $(THEOS)/toolchain/Xcode11.xctoolchain/usr/bin/
-endif
+TARGET = iphone:clang:16.5:15.0
 
 include $(THEOS)/makefiles/common.mk
 
@@ -14,5 +9,9 @@ $(TWEAK_NAME)_CFLAGS = -fobjc-arc
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
-SUBPROJECTS += Preferences
-include $(THEOS_MAKE_PATH)/aggregate.mk
+before-package::
+	find $(THEOS_STAGING_DIR) -type d -exec chmod g-s {} + -exec chmod 755 {} +
+
+after-stage::
+	find $(THEOS_STAGING_DIR) -name CAHighFPS.dylib -exec chmod 755 {} +
+	find $(THEOS_STAGING_DIR) -name CAHighFPS.plist -exec chmod 644 {} +
